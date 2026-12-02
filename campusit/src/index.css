@@ -29,3 +29,22 @@
   .tbl tbody tr:hover td { @apply bg-b2; }
 }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* CampusIT branding: a non-interactive watermark across every role's content area. */
+#root main {
+  position: relative;
+  min-height: calc(100vh - 52px);
+}
+#root main::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: url("./assets/campusit-watermark.svg") center clamp(70px, 18vh, 180px) / min(52%, 420px) auto no-repeat;
+  opacity: 0.055;
+}
+.dark #root main::after { opacity: 0.09; }
+@media (max-width: 640px) {
+  #root main::after { background-size: min(72%, 280px) auto; }
+}
